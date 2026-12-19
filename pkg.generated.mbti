@@ -1,0 +1,99 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "fatedawn/readability"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn decode_html_entities(String) -> String
+
+pub fn escape_html_attr(String) -> String
+
+pub fn escape_html_text(String) -> String
+
+pub fn is_dangerous_uri(String) -> Bool
+
+pub fn resolve_url(String, String?) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Article {
+  title : String
+  byline : String?
+  excerpt : String?
+  site_name : String?
+  published_time : String?
+  lang : String?
+  dir : String?
+  content_html : String
+  text_content : String
+  markdown : String
+  length : Int32
+  stats : TokenStats
+  pass_used : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ArticleMetadata {
+  title : String
+  byline : String?
+  excerpt : String?
+  site_name : String?
+  published_time : String?
+  lang : String?
+  dir : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DomNode {
+  Text(String)
+  Element(ElementData)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ElementData {
+  mut tag : String
+  attrs : Array[(String, String)]
+  children : Array[DomNode]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ReadabilityOptions {
+  char_threshold : Int32
+  nb_top_candidates : Int32
+  base_url : String?
+  keep_classes : Bool
+  link_density_modifier : Double
+  fix_lazy_images : Bool
+  strip_duplicate_title : Bool
+  cjk_aware : Bool
+}
+pub fn ReadabilityOptions::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ReaderableOptions {
+  min_content_length : Int32
+  min_score : Double
+}
+pub fn ReaderableOptions::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TokenStats {
+  raw_html_chars : Int32
+  clean_html_chars : Int32
+  markdown_chars : Int32
+  text_chars : Int32
+  word_count : Int32
+  cjk_char_count : Int32
+  reading_time_minutes : Int32
+  estimated_raw_tokens : Int32
+  estimated_markdown_tokens : Int32
+  token_savings_percent : Double
+}
+
+// Type aliases
+
+// Traits
