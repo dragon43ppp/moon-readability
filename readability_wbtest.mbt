@@ -101,3 +101,52 @@ test "serialize_html round-trips clean elements and escapes attributes" {
     "<div class=\"box\" data-x=\"a&amp;b\"><p>Hello &lt;world&gt;</p><hr></div>",
   )
 }
+
+///|
+test "text_metrics supports mixed English and CJK word counts, clauses, and similarity" {
+  assert_eq(normalize_whitespace("  hello \n\t  world  "), "hello world")
+  assert_eq(count_cjk_chars("MoonBit 是一种现代编程语言"), 9)
+  assert_eq(count_words("MoonBit 是一种现代编程语言"), 10)
+  assert_eq(
+    count_clause_separators(
+      "第一句，第二句、第三句；结束。", true,
+    ),
+    4,
+  )
+  assert_eq(count_clause_separators("a, b, c", false), 2)
+  assert_true(
+    text_similarity(
+      "Introducing MoonBit WebAssembly", "Introducing MoonBit WebAssembly!",
+    ) >
+    0.9,
+  )
+  assert_true(
+    text_similarity("Unrelated Sidebar", "Deep Dive into Compilers") < 0.1,
+  )
+}
+
+///|
+test "extract_metadata reads JSON-LD, OpenGraph, title stripping, and lang/dir" {
+  let html = "<!DOCTYPE html><html lang=\"zh-CN\" dir=\"ltr\"><head><title>深入理解 WebAssembly GC | 技术周刊</title><meta property=\"og:site_name\" content=\"技术周刊\"><meta name=\"description\" content=\"本文分析 Wasm GC 的内存模型与性能。\"><script type=\"application/ld+json\">{\"@type\":\"BlogPosting\",\"headline\":\"深入理解 WebAssembly GC\",\"author\":{\"@type\":\"Person\",\"name\":\"张三\"},\"datePublished\":\"2026-12-18T10:00:00Z\",\"publisher\":{\"name\":\"技术周刊\"}}</script></head><body><h1>深入理解 WebAssembly GC</h1></body></html>"
+  let doc = parse_html(html)
+  let meta = extract_metadata(doc)
+  assert_eq(meta.title, "深入理解 WebAssembly GC")
+  assert_eq(meta.byline, Some("张三"))
+  assert_eq(meta.site_name, Some("技术周刊"))
+  assert_eq(meta.published_time, Some("2026-12-18T10:00:00Z"))
+  assert_eq(
+    meta.excerpt,
+    Some("本文分析 Wasm GC 的内存模型与性能。"),
+  )
+  assert_eq(meta.lang, Some("zh-CN"))
+  assert_eq(meta.dir, Some("ltr"))
+}
+
+///|
+test "extract_metadata strips site name separator from title when no JSON-LD exists" {
+  let html = "<html><head><title>Building Fast Parsers in MoonBit - Engineering Blog</title></head><body><time datetime=\"2026-12-19\">Dec 19</time><a rel=\"author\" href=\"/me\">Alice Lin</a></body></html>"
+  let meta = extract_metadata(parse_html(html))
+  assert_eq(meta.title, "Building Fast Parsers in MoonBit")
+  assert_eq(meta.byline, Some("Alice Lin"))
+  assert_eq(meta.published_time, Some("2026-12-19"))
+}

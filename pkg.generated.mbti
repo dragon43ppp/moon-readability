@@ -6,15 +6,55 @@ import {
 }
 
 // Values
+pub fn clone_element(ElementData) -> ElementData
+
+pub fn clone_node(DomNode) -> DomNode
+
+pub fn compute_token_stats(String, String, String, String) -> TokenStats
+
+pub fn count_cjk_chars(String) -> Int32
+
+pub fn count_clause_separators(String, Bool) -> Int32
+
+pub fn count_words(String) -> Int32
+
 pub fn decode_html_entities(String) -> String
+
+pub fn effective_content_length(String, Bool) -> Int32
+
+pub fn element_text(ElementData) -> String
 
 pub fn escape_html_attr(String) -> String
 
 pub fn escape_html_text(String) -> String
 
+pub fn estimate_tokens(String) -> Int32
+
+pub fn extract_metadata(DomNode) -> ArticleMetadata
+
+pub fn get_attr(ElementData, String) -> String?
+
+pub fn is_cjk_char(Char) -> Bool
+
 pub fn is_dangerous_uri(String) -> Bool
 
+pub fn node_text(DomNode) -> String
+
+pub fn normalize_whitespace(String) -> String
+
+pub fn parse_html(String) -> DomNode
+
+pub fn remove_attr(ElementData, String) -> Unit
+
 pub fn resolve_url(String, String?) -> String
+
+pub fn serialize_html(DomNode) -> String
+
+pub fn serialize_inner_html(ElementData) -> String
+
+pub fn set_attr(ElementData, String, String) -> Unit
+
+pub fn text_similarity(String, String) -> Double
 
 // Errors
 
