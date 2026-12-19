@@ -226,3 +226,25 @@ test "compute_token_stats measures savings and clamps bounds" {
   assert_eq(stats.word_count, 2)
   assert_eq(stats.reading_time_minutes, 1)
 }
+
+///|
+test "select_best_srcset_url picks highest width/density candidate and handles query commas" {
+  assert_eq(
+    select_best_srcset_url(
+      "/img/small.jpg 480w, /img/large.jpg 1600w, /img/medium.jpg 960w",
+    ),
+    Some("/img/large.jpg"),
+  )
+  assert_eq(
+    select_best_srcset_url("hero-1x.png 1x, hero-2x.png 2x, hero-1.5x.png 1.5x"),
+    Some("hero-2x.png"),
+  )
+  // URL containing commas inside CDN resize path parameters
+  assert_eq(
+    select_best_srcset_url(
+      "https://cdn.example.com/w_400,f_auto/a.jpg 400w, https://cdn.example.com/w_1200,f_auto/a.jpg 1200w",
+    ),
+    Some("https://cdn.example.com/w_1200,f_auto/a.jpg"),
+  )
+  assert_eq(select_best_srcset_url("javascript:alert(1) 2x"), None)
+}

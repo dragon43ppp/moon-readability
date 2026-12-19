@@ -66,6 +66,8 @@ pub fn remove_attr(ElementData, String) -> Unit
 
 pub fn resolve_url(String, String?) -> String
 
+pub fn select_best_srcset_url(String) -> String?
+
 pub fn serialize_html(DomNode) -> String
 
 pub fn serialize_inner_html(ElementData) -> String

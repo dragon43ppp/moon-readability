@@ -852,6 +852,9 @@ fn prep_article(
 
 ///|
 fn fix_lazy_images_tree(el : ElementData) -> Unit {
+  if el.tag == "picture" {
+    promote_picture_sources(el)
+  }
   if el.tag == "img" {
     let cur_src = get_attr(el, "src").unwrap_or("")
     let is_placeholder = cur_src.is_empty() ||
@@ -863,17 +866,39 @@ fn fix_lazy_images_tree(el : ElementData) -> Unit {
       let lazy_attrs = [
         "data-src", "data-original", "data-lazy-src", "data-actualsrc", "data-url",
       ]
+      let mut promoted = false
       for attr in lazy_attrs {
         match get_attr(el, attr) {
           Some(v) => {
             let trimmed = trim_ascii_whitespace(v)
             if !trimmed.is_empty() {
               set_attr(el, "src", trimmed)
+              promoted = true
               break
             }
           }
           None => ()
         }
+      }
+      if !promoted {
+        let srcset = match get_attr(el, "data-srcset") {
+          Some(v) => v
+          None => get_attr(el, "srcset").unwrap_or("")
+        }
+        match select_best_srcset_url(srcset) {
+          Some(best) => set_attr(el, "src", best)
+          None => ()
+        }
+      }
+    } else if !cur_src.has_prefix("data:") {
+      // Upgrade low-res img src when a higher-resolution srcset is declared
+      match get_attr(el, "srcset") {
+        Some(ss) =>
+          match select_best_srcset_url(ss) {
+            Some(best) => set_attr(el, "src", best)
+            None => ()
+          }
+        None => ()
       }
     }
   }
