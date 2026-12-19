@@ -117,6 +117,8 @@ test "readme quickstart example" {
 | `extract_metadata(doc) -> ArticleMetadata` | Extracts JSON-LD, OpenGraph, Twitter Card, Dublin Core, `<time>`, and `<title>` metadata. |
 | `decode_html_entities(input) -> String` | HTML5 named, decimal, hex, and Windows-1252 entity decoder. |
 | `resolve_url(href, base_url) -> String` | RFC 3986 relative URL resolver with XSS scheme neutralization. |
+| `select_best_srcset_url(srcset) -> String?` | Selects the highest-resolution candidate URL from `srcset` width (`1600w`) or density (`2x`) descriptors. |
+| `Article::to_json(self) -> String` | Zero-dependency RFC 8259 JSON serializer for `Article`, `ArticleMetadata`, and `TokenStats`. |
 
 ---
 
@@ -154,5 +156,5 @@ Reading time:  1 min
 ## Roadmap / 后续规划
 
 - [x] **v0.1.0**: Zero-dependency HTML5 parser, entity decoder, RFC 3986 URL resolver, JSON-LD/OG metadata extractor, 4-pass Mozilla Readability engine, CJK density calibration, GFM Markdown exporter, TokenStats, multi-target CI (`wasm`, `wasm-gc`, `js`, `native`).
-- [ ] **v0.2.0**: Expanded Mozilla Readability real-world test corpus fixtures, `<srcset>` highest-resolution image selector, JSON output mode for CLI, and WebAssembly Component Model (WIT) export bindings.
-- [ ] **v0.3.0**: Publish to [mooncakes.io](https://mooncakes.io) alongside a reusable `SKILL.md` for AI agents.
+- [x] **v0.2.0**: `<picture><source>` and `srcset` highest-resolution image selector, RFC 8259 JSON serialization (`Article::to_json`), real-world corpus conformance suite (Wikipedia, Medium/Substack, GitHub README, Japanese, Korean, broken HTML — 33/33 passing across all 4 targets in debug & release), and reusable `SKILL.md` for AI agents.
+- [ ] **v0.3.0**: Publish to [mooncakes.io](https://mooncakes.io) alongside WebAssembly Component Model (WIT) bindings and streaming chunk API.

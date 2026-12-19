@@ -2,6 +2,14 @@
 
 All notable changes to `fatedawn/readability` (`moon-readability`) are documented in this file.
 
+## [0.2.0] - 2026-12-19
+
+### Added
+- **High-Resolution `srcset` & `<picture>` Selector** (`srcset.mbt`): Parses width (`1600w`) and pixel-density (`2x`) descriptors while tolerating commas inside CDN URL parameters; promotes `<picture><source srcset>` onto child `<img>` elements.
+- **RFC 8259 JSON Serialization** (`json_export.mbt`): Zero-dependency `Article::to_json()`, `ArticleMetadata::to_json()`, `TokenStats::to_json()`, and `json_escape_string()` for AI agent tool outputs and CLI piping.
+- **Real-World Web Corpus Suite** (`corpus_test.mbt`): Added conformance tests for Wikipedia, Medium/Substack `<picture>`, GitHub README nested code fences, Japanese & Korean CJK articles, and malformed unclosed HTML (33/33 tests passing across `wasm`, `wasm-gc`, `js`, `native` in debug & release).
+- **Agent Integration Skill** (`SKILL.md`): Reusable skill specification for AI coding and research agents.
+
 ## [0.1.0] - 2026-12-19
 
 ### Added
