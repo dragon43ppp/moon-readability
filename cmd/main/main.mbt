@@ -116,6 +116,7 @@ fn run_demo(label : String, html : String, base_url : String) -> Unit {
       println(
         "Reading time:  " + art.stats.reading_time_minutes.to_string() + " min",
       )
+      println("Stats JSON:    " + art.stats.to_json())
       println("\n--- Extracted Markdown ---")
       println(art.markdown)
     }
