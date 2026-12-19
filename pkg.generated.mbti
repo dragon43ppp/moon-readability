@@ -52,6 +52,8 @@ pub fn is_probably_readerable(String, options? : ReaderableOptions) -> Bool
 
 pub fn is_probably_readerable_doc(DomNode, ReaderableOptions) -> Bool
 
+pub fn json_escape_string(String) -> String
+
 pub fn node_text(DomNode) -> String
 
 pub fn normalize_whitespace(String) -> String
@@ -95,6 +97,7 @@ pub(all) struct Article {
   stats : TokenStats
   pass_used : Int32
 }
+pub fn Article::to_json(Self) -> String
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ArticleMetadata {
@@ -106,6 +109,7 @@ pub(all) struct ArticleMetadata {
   lang : String?
   dir : String?
 }
+pub fn ArticleMetadata::to_json(Self) -> String
 
 #derive(Eq, @debug.Debug)
 pub(all) enum DomNode {
@@ -153,6 +157,7 @@ pub(all) struct TokenStats {
   estimated_markdown_tokens : Int32
   token_savings_percent : Double
 }
+pub fn TokenStats::to_json(Self) -> String
 
 // Type aliases
 

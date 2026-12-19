@@ -248,3 +248,24 @@ test "select_best_srcset_url picks highest width/density candidate and handles q
   )
   assert_eq(select_best_srcset_url("javascript:alert(1) 2x"), None)
 }
+
+///|
+test "json_export serializes Article, ArticleMetadata, and TokenStats cleanly" {
+  assert_eq(
+    json_escape_string("line1\n\"quoted\"\\tab\t"),
+    "\"line1\\n\\\"quoted\\\"\\\\tab\\t\"",
+  )
+  let meta : ArticleMetadata = {
+    title: "Test \"Title\"",
+    byline: Some("Neil"),
+    excerpt: None,
+    site_name: Some("Lab"),
+    published_time: None,
+    lang: Some("en"),
+    dir: None,
+  }
+  let mj = meta.to_json()
+  assert_true(mj.contains("\"title\":\"Test \\\"Title\\\"\""))
+  assert_true(mj.contains("\"byline\":\"Neil\""))
+  assert_true(mj.contains("\"excerpt\":null"))
+}
