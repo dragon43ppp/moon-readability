@@ -67,3 +67,37 @@ test "resolve_url neutralizes dangerous script URIs" {
     "data:image/png;base64,AAA",
   )
 }
+
+///|
+test "parse_html handles void elements, implicit closes, raw scripts, and entities" {
+  let html = "<!DOCTYPE html><html lang='en'><head><title>AT&amp;T News</title><script>if (a < b && c > d) { var s = '<p>fake</p>'; }</script></head><body><!-- comment --><p>First paragraph<p>Second with <img src=\"a.png\" alt=\"pic\"><br>line two<ul><li>Item 1<li>Item 2</ul><table><tr><td>A<td>B<tr><td>C<td>D</table></body></html>"
+  let doc = parse_html(html)
+  match find_first_by_tag(doc, "title") {
+    Some(t) => assert_eq(element_text(t), "AT&T News")
+    None => fail("expected <title>")
+  }
+  let paragraphs : Array[ElementData] = []
+  collect_by_tag(doc, "p", paragraphs)
+  // Script's fake <p> must NOT be parsed as a DOM paragraph
+  assert_eq(paragraphs.length(), 2)
+  assert_eq(element_text(paragraphs[0]), "First paragraph")
+  let items : Array[ElementData] = []
+  collect_by_tag(doc, "li", items)
+  assert_eq(items.length(), 2)
+  assert_eq(element_text(items[0]), "Item 1")
+  assert_eq(element_text(items[1]), "Item 2")
+  let rows : Array[ElementData] = []
+  collect_by_tag(doc, "tr", rows)
+  assert_eq(rows.length(), 2)
+}
+
+///|
+test "serialize_html round-trips clean elements and escapes attributes" {
+  let doc = parse_html(
+    "<div class=\"box\" data-x='a&amp;b'><p>Hello &lt;world&gt;</p><hr></div>",
+  )
+  assert_eq(
+    serialize_html(doc),
+    "<div class=\"box\" data-x=\"a&amp;b\"><p>Hello &lt;world&gt;</p><hr></div>",
+  )
+}
