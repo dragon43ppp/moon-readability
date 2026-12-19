@@ -150,3 +150,79 @@ test "extract_metadata strips site name separator from title when no JSON-LD exi
   assert_eq(meta.byline, Some("Alice Lin"))
   assert_eq(meta.published_time, Some("2026-12-19"))
 }
+
+///|
+test "is_data_table distinguishes genuine data tables from layout tables" {
+  let data_tbl = match
+    find_first_by_tag(
+      parse_html(
+        "<table><thead><tr><th>Name</th><th>Score</th></tr></thead><tbody><tr><td>A</td><td>99</td></tr></tbody></table>",
+      ),
+      "table",
+    ) {
+    Some(t) => t
+    None => fail("expected table")
+  }
+  assert_true(is_data_table(data_tbl))
+
+  let layout_tbl = match
+    find_first_by_tag(
+      parse_html(
+        "<table role=\"presentation\"><tr><td>Sidebar</td></tr></table>",
+      ),
+      "table",
+    ) {
+    Some(t) => t
+    None => fail("expected table")
+  }
+  assert_false(is_data_table(layout_tbl))
+
+  let single_col = match
+    find_first_by_tag(
+      parse_html("<table><tr><td>Only one cell</td></tr></table>"),
+      "table",
+    ) {
+    Some(t) => t
+    None => fail("expected table")
+  }
+  assert_false(is_data_table(single_col))
+}
+
+///|
+test "get_link_density computes accurate anchor ratio including hash-link discount" {
+  let nav_el = match
+    find_first_by_tag(
+      parse_html("<div><a href=\"/a\">One</a> <a href=\"/b\">Two</a></div>"),
+      "div",
+    ) {
+    Some(d) => d
+    None => fail("expected div")
+  }
+  assert_true(get_link_density(nav_el) > 0.85)
+
+  let prose_el = match
+    find_first_by_tag(
+      parse_html(
+        "<p>This is a full prose sentence with just one <a href=\"/ref\">link</a> inside it.</p>",
+      ),
+      "p",
+    ) {
+    Some(p) => p
+    None => fail("expected p")
+  }
+  assert_true(get_link_density(prose_el) < 0.15)
+}
+
+///|
+test "compute_token_stats measures savings and clamps bounds" {
+  let raw = "<html><nav><ul><li>Menu 1</li><li>Menu 2</li></ul></nav><script>var a=1234567890;</script><article><p>Hello world.</p></article></html>"
+  let md = "Hello world."
+  let stats = compute_token_stats(
+    raw, "<p>Hello world.</p>", md, "Hello world.",
+  )
+  assert_true(stats.estimated_raw_tokens > stats.estimated_markdown_tokens)
+  assert_true(stats.token_savings_percent > 70.0)
+  assert_true(stats.token_savings_percent <= 100.0)
+  assert_eq(stats.word_count, 2)
+  assert_eq(stats.reading_time_minutes, 1)
+}

@@ -20,6 +20,8 @@ pub fn count_words(String) -> Int32
 
 pub fn decode_html_entities(String) -> String
 
+pub fn dom_to_markdown(DomNode) -> String
+
 pub fn effective_content_length(String, Bool) -> Int32
 
 pub fn element_text(ElementData) -> String
@@ -30,19 +32,35 @@ pub fn escape_html_text(String) -> String
 
 pub fn estimate_tokens(String) -> Int32
 
+pub fn extract_markdown(String, base_url? : String) -> String?
+
 pub fn extract_metadata(DomNode) -> ArticleMetadata
 
 pub fn get_attr(ElementData, String) -> String?
+
+pub fn get_link_density(ElementData) -> Double
+
+pub fn html_to_markdown(String, base_url? : String) -> String
 
 pub fn is_cjk_char(Char) -> Bool
 
 pub fn is_dangerous_uri(String) -> Bool
 
+pub fn is_data_table(ElementData) -> Bool
+
+pub fn is_probably_readerable(String, options? : ReaderableOptions) -> Bool
+
+pub fn is_probably_readerable_doc(DomNode, ReaderableOptions) -> Bool
+
 pub fn node_text(DomNode) -> String
 
 pub fn normalize_whitespace(String) -> String
 
+pub fn parse(String, base_url? : String) -> Article?
+
 pub fn parse_html(String) -> DomNode
+
+pub fn parse_with_options(String, ReadabilityOptions) -> Article?
 
 pub fn remove_attr(ElementData, String) -> Unit
 

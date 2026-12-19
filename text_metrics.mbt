@@ -121,8 +121,9 @@ pub fn count_clause_separators(input : String, cjk_aware : Bool) -> Int32 {
 }
 
 ///|
-/// Effective character length for Readability thresholds: CJK characters carry higher semantic
-/// density (~2.2x per code point vs English letters), so `cjk_aware` weights them accordingly.
+/// Effective character length for Readability thresholds: CJK ideographs carry ~3x higher semantic
+/// density per code point than Latin letters (a 2-char Chinese word corresponds to ~6 Latin chars
+/// including space), so `cjk_aware` weights each CJK character as 3 units.
 pub fn effective_content_length(input : String, cjk_aware : Bool) -> Int32 {
   let trimmed = normalize_whitespace(input)
   if !cjk_aware {
@@ -131,7 +132,7 @@ pub fn effective_content_length(input : String, cjk_aware : Bool) -> Int32 {
   let mut weighted = 0
   for ch in trimmed {
     if is_cjk_char(ch) {
-      weighted += 2
+      weighted += 3
     } else {
       weighted += 1
     }
