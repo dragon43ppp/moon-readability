@@ -50,7 +50,8 @@ fn main {
     #|  <nav class="navbar"><a href="/">首页</a><a href="/rank">榜单</a><a href="/vip">开通会员</a></nav>
     #|  <div id="js_content" class="rich_media_content">
     #|    <p>在多站点情报采集与知识库构建场景中，网页源码充斥着广告位、登录弹窗、侧边推荐和冗余脚本。通过纯 MoonBit 实现的 Readability 引擎，我们可以在毫秒级剥离全部噪声并生成干净的 Markdown。</p>
-    #|    <p>针对中文排版特点，引擎对全角逗号、顿号、分号与句号赋予了合理的子句权重，并自动提升微信公众号和知乎常见的 data-src 懒加载图片地址。</p>
+    #|    <p>针对中文排版特点，引擎对全角逗号、顿号、分号与句号赋予了合理的子句权重，并自动提升微信公众号和知乎常见的 data-src 懒加载图片地址，避免正文图片丢失。</p>
+    #|    <p>由于整个解析器、评分器与 Markdown 序列化器完全不依赖任何第三方库，同一份代码可以无缝编译为 WebAssembly、JavaScript 和 Native 二进制，既能放进边缘节点也能嵌入本地客户端。</p>
     #|    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="/img/architecture.png" alt="架构示意图">
     #|  </div>
     #|  <div class="related-articles"><a href="/a">相关推荐一</a><a href="/b">相关推荐二</a></div>
