@@ -4,3 +4,5 @@ target/
 target
 .mooncakes/
 .moonagent/
+bench/node_modules/
+bench/package-lock.json

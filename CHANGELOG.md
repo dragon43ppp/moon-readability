@@ -2,6 +2,12 @@
 
 All notable changes to `fatedawn/readability` (`moon-readability`) are documented in this file.
 
+## [0.2.1] - 2026-12-23
+
+### Added
+- **Published on `mooncakes.io`**: Officially published as `fatedawn/readability` (`moon add fatedawn/readability`).
+- **Quantitative Benchmark Suite vs Mozilla Readability.js** (`cmd/bench` + `bench/run_bench.mjs`): Reproducible 6-document multilingual benchmark (EN, ZH, Wikipedia, Substack, JA, KO × 100 rounds = 600 parses), demonstrating **`58.5x` speedup on Native (`0.505 ms/doc`, `1,981 docs/s`)** and **`24.7x` speedup on JS (`1.195 ms/doc`, `837 docs/s`)** over `@mozilla/readability` + `jsdom` (`29.500 ms/doc`, `34 docs/s`), with 45.0% LLM token compression.
+
 ## [0.2.0] - 2026-12-19
 
 ### Added

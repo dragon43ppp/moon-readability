@@ -1,6 +1,7 @@
 # fatedawn/readability (`moon-readability`)
 
 [![CI](https://github.com/fatedawn/moon-readability/actions/workflows/stable_check.yml/badge.svg)](https://github.com/fatedawn/moon-readability/actions/workflows/stable_check.yml)
+[![mooncakes.io](https://img.shields.io/badge/mooncakes.io-fatedawn%2Freadability-purple.svg)](https://mooncakes.io/docs/fatedawn/readability)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 **Zero-dependency, pure MoonBit Mozilla Readability engine & LLM-ready GitHub-Flavored Markdown extractor with first-class CJK (Chinese/Japanese/Korean) scoring optimization — compiling natively to `wasm-gc`, `wasm`, `js`, and `native`.**
@@ -45,6 +46,12 @@ Raw HTML
 ---
 
 ## Quick Start / 快速上手
+
+### Install from mooncakes.io / 安装
+
+```bash
+moon add fatedawn/readability
+```
 
 ### Run Tests & CLI Demo / 运行测试与演示
 
@@ -122,6 +129,26 @@ test "readme quickstart example" {
 
 ---
 
+## Quantitative Benchmark vs Mozilla Readability.js / 性能基准对比
+
+Reproducible 6-document multilingual benchmark (`en_tech`, `zh_wechat`, `wikipedia`, `substack`, `ja_tech`, `ko_tech`) × 100 iterations (**600 full parses** including HTML5 parsing, Readability scoring, and Markdown/text extraction) on Windows x64 + Node.js v24.12.0 (`cmd/bench` + `bench/run_bench.mjs`):
+
+| Engine & Target | 600 Parses Total | Latency / Doc | Throughput | Speedup vs Readability.js | Success |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **Mozilla `@mozilla/readability` + `jsdom`** | `17,699.8 ms` | `29.500 ms` | `34 docs/s` | `1.0x` | `600/600` |
+| **`fatedawn/readability` (MoonBit `--target js`)** | `717.2 ms` | `1.195 ms` | `837 docs/s` | **`24.7x faster`** | `600/600` |
+| **`fatedawn/readability` (MoonBit `--target native`)** | **`302.8 ms`** | **`0.505 ms`** | **`1,981 docs/s`** | **`58.5x faster`** | `600/600` |
+
+- **LLM Token Compression**: Across the 6 multilingual pages, `fatedawn/readability` shrinks estimated tokens from `2,632 -> 1,449` (**45.0% savings**) with deterministic Markdown output (`298,500` chars identical across `native` and `js` targets).
+- **Title Cleaning**: Automatically strips site suffixes (`- Wikipedia`, `— Engineering Letters`, `| 技術ブログ`) where Mozilla Readability.js leaves them attached.
+- **Reproduce locally**:
+  ```bash
+  moon build --release --target native && moon build --release --target js
+  cd bench && npm install && node run_bench.mjs
+  ```
+
+---
+
 ## Sample CLI Output / 运行效果示例
 
 ```text
@@ -157,4 +184,5 @@ Reading time:  1 min
 
 - [x] **v0.1.0**: Zero-dependency HTML5 parser, entity decoder, RFC 3986 URL resolver, JSON-LD/OG metadata extractor, 4-pass Mozilla Readability engine, CJK density calibration, GFM Markdown exporter, TokenStats, multi-target CI (`wasm`, `wasm-gc`, `js`, `native`).
 - [x] **v0.2.0**: `<picture><source>` and `srcset` highest-resolution image selector, RFC 8259 JSON serialization (`Article::to_json`), real-world corpus conformance suite (Wikipedia, Medium/Substack, GitHub README, Japanese, Korean, broken HTML — 33/33 passing across all 4 targets in debug & release), and reusable `SKILL.md` for AI agents.
-- [ ] **v0.3.0**: Publish to [mooncakes.io](https://mooncakes.io) alongside WebAssembly Component Model (WIT) bindings and streaming chunk API.
+- [x] **v0.2.1**: Published to [mooncakes.io](https://mooncakes.io/docs/fatedawn/readability) (`fatedawn/readability`) + reproducible multilingual benchmark suite (`cmd/bench` + `bench/run_bench.mjs`: **58.5x faster** Native / **24.7x faster** JS than `@mozilla/readability` + `jsdom`).
+- [ ] **v0.3.0**: WebAssembly Component Model (WIT) bindings and streaming chunk API.
